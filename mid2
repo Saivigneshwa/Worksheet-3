@@ -1,0 +1,65 @@
+#include <iostream>
+using namespace std;
+
+
+int reverseByValue(int num) {
+    int rev = 0;
+    while (num != 0) {
+        rev = rev * 10 + num % 10;
+        num /= 10;
+    }
+    return rev;
+}
+
+
+void reverseByPointer(const int *num, int *rev) {
+    int temp = *num;
+    *rev = 0;
+    while (temp != 0) {
+        *rev = (*rev) * 10 + temp % 10;
+        temp /= 10;
+    }
+}
+
+
+void reverseByReference(const int &num, int &rev) {
+    int temp = num;
+    rev = 0;
+    while (temp != 0) {
+        rev = rev * 10 + temp % 10;
+        temp /= 10;
+    }
+}
+
+// ---------------- Main ----------------
+int main() {
+    int num;
+    cout << "Enter an integer: ";
+    cin >> num;
+
+    
+    int resultValue = reverseByValue(num);
+    cout << "\n[Call by Value] Reverse of " << num << " = " << resultValue << endl;
+
+    
+    int resultPointer = 0;
+    reverseByPointer(&num, &resultPointer);
+    cout << "[Call by Pointer] Reverse of " << num << " = " << resultPointer << endl;
+
+   
+    int resultReference = 0;
+    reverseByReference(num, resultReference);
+    cout << "[Call by Reference] Reverse of " << num << " = " << resultReference << endl;
+
+    
+    cout << "\nTest Cases:\n";
+    int testCases[5] = {4739, 1200, 909, 5, 10001};
+
+    for (int i = 0; i < 5; i++) {
+        int t = testCases[i];
+        cout << "Input: " << t
+             << " | Reverse: " << reverseByValue(t) << endl;
+    }
+
+    return 0;
+}
